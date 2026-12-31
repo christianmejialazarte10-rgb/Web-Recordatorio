@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Mis Recordatorios</title>
+  <link rel="stylesheet" href="styles.css?v=10" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="header-top">
+        <div class="header-content">
+          <h1>Mis Recordatorios</h1>
+          <p class="header-subtitle">Organiza tus pendientes en un solo lugar</p>
+        </div>
+        <div id="user-area" class="user-area hidden" aria-live="polite">
+          <span id="user-email" class="user-email"></span>
+          <button type="button" id="logout-btn" class="btn btn-logout">Cerrar sesión</button>
+        </div>
+      </div>
+    </header>
+
+    <section id="auth-screen" class="auth-screen card">
+      <div class="auth-content">
+        <p class="auth-eyebrow">Acceso privado</p>
+        <h2 class="auth-title">Bienvenido</h2>
+        <p class="auth-text">Inicia sesión para ver y gestionar tus recordatorios personales.</p>
+        <button type="button" id="login-btn" class="btn btn-primary btn-google">
+          <span class="google-mark" aria-hidden="true">G</span>
+          <span>Iniciar sesión con Google</span>
+        </button>
+        <p id="auth-message" class="auth-message" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <div id="app-content" class="app-content hidden">
+      <section class="card">
+        <form id="reminder-form" class="reminder-form">
+          <div class="field field-grow">
+            <label for="title-input">Recordatorio / Nota</label>
+            <input
+              type="text"
+              id="title-input"
+              required
+            />
+          </div>
+
+          <div class="field field-datetime">
+            <label for="datetime-input">Fecha y hora</label>
+            <input type="datetime-local" id="datetime-input" required />
+          </div>
+
+          <div class="form-buttons">
+            <button type="submit" id="submit-btn" class="btn btn-primary">Añadir</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="toolbar">
+        <div class="filters" role="group" aria-label="Filtrar recordatorios">
+          <button type="button" class="filter-btn active" data-filter="pendiente">Pendiente</button>
+          <button type="button" class="filter-btn" data-filter="todos">Todos</button>
+          <button type="button" class="filter-btn" data-filter="realizado">Realizado</button>
+        </div>
+        <span id="counter" class="counter">0 recordatorios</span>
+      </section>
+
+      <section id="reminders-list" class="reminders-list"></section>
+    </div>
+  </main>
+
+  <div id="confirm-overlay" class="modal-overlay hidden" role="presentation">
+    <div
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="confirm-title"
+      aria-describedby="confirm-message"
+    >
+      <h2 id="confirm-title" class="modal-title"></h2>
+      <p id="confirm-message" class="modal-message"></p>
+      <div class="modal-actions">
+        <button type="button" id="confirm-no" class="btn btn-secondary">No</button>
+        <button type="button" id="confirm-yes" class="btn btn-primary">Sí</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js?v=10"></script>
+</body>
+</html>

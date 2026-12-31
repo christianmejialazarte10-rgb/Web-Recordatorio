@@ -1,0 +1,8 @@
+﻿node_modules
+dist
+.env
+.firebase
+
+.playwright-mcp/
+
+.playwright-mcp/
